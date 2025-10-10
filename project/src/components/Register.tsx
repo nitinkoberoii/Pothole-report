@@ -4,6 +4,18 @@ import { useAuth } from '../context/AuthContext'
 import { toast } from 'react-hot-toast'
 import { UserPlus, User, Mail, Lock, Eye, EyeOff } from 'lucide-react'
 
+// Extend ImportMeta interface for VITE env variables
+declare global {
+  interface ImportMeta {
+    env: {
+      VITE_API_BASE_URL?: string
+      [key: string]: any
+    }
+  }
+}
+
+const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
+
 const Register: React.FC = () => {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -20,7 +32,7 @@ const Register: React.FC = () => {
     setError('')
 
     try {
-      const response = await fetch('http://localhost:5000/api/auth/signup', {
+      const response = await fetch(`${baseUrl}/api/auth/signup`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
